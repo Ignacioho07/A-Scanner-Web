@@ -1,406 +1,68 @@
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        A-Scanner Ultra | Acceso al Radar
-    </title>
-
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
-
-    <style>
-
-        .portal {
-
-            text-align: center;
-            max-width: 540px;
-            margin: 100px auto;
-            padding: 50px;
-            border-radius: 16px;
-        }
-
-
-        .portal p {
-
-            color: var(--platinum-dark);
-            line-height: 1.6;
-            margin-top: 15px;
-        }
-
-
-        .btn-telegram {
-
-            width: 100%;
-            margin-top: 25px;
-            padding: 18px;
-
-            border: 0;
-            border-radius: 8px;
-
-            background: #2AABEE;
-            color: white;
-
-            font-size: 1rem;
-            font-weight: 800;
-
-            cursor: pointer;
-
-            text-decoration: none;
-
-            display: block;
-        }
-
-
-        #link-container {
-
-            display: none;
-        }
-
-    </style>
-
-</head>
-
-
-<body>
-
-    <div class="bg-glow glow-red"></div>
-
-
-    <div
-        class="portal glass-panel"
-    >
-
-        <h1>
-            Portal A-Scanner Ultra
-        </h1>
-
-
-        <p id="status">
-            Verificando tu membresía…
-        </p>
-
-
-        <button
-            id="btn-reclamar"
-            class="btn-telegram"
-            disabled
-        >
-            Verificando acceso…
-        </button>
-
-
-        <div id="link-container">
-
-            <p>
-                Tu acceso fue generado.
-                El enlace es personal,
-                de un solo uso y vence
-                en unos minutos.
-            </p>
-
-
-            <a
-                id="vip-link"
-                class="btn-telegram"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Entrar al Telegram Ultra
-            </a>
-
-        </div>
-
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0e11" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="A-Scanner" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Radar · A-Scanner Ultra v8.1</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="app-shell.css" />
+  </head>
+  <body>
+    <a class="footnote" href="#main">Ir al contenido</a>
+    <div class="app-layout">
+      <header class="app-header">
+        <a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true">A/</span>A-SCANNER <span class="pill">ULTRA v8.1</span></a>
+        <a class="footnote" href="#perfil">Mi cuenta</a>
+      </header>
+      <main id="main">
+        <div class="intro"><div><p class="eyebrow">EL MERCADO, CON CONTEXTO</p><h1>Tu radar de mercado.</h1><p class="muted">Observaciones claras. Evidencia para mirar más de cerca.</p></div><button class="button secondary" id="refresh">Actualizar</button></div>
+        <div class="status-strip"><span class="status-dot" aria-hidden="true"></span><div><strong id="market-state">Estado de rueda sin verificar</strong><br /><span id="last-observation">Sin observación disponible</span></div></div>
+        <p class="footnote" id="monitored-assets">Activos monitoreados: sin verificar</p>
+        <div class="radar-summary" id="radar-summary" aria-label="Resumen de observaciones"></div>
+        <p id="app-status" class="notice" role="status" aria-live="polite">Conectando con tu cuenta…</p>
+        <section data-panel="radar" aria-label="Radar">
+          <aside id="plan-offer" class="plan-offer" hidden><p class="eyebrow">A-SCANNER ULTRA</p><h2>El mercado, con contexto.</h2><p>Radar completo, alertas verificadas, historial, resultados y análisis avanzado. Push cuando esté configurado y Telegram opcional.</p><p id="plan-price"></p><a class="button" href="index.html">Ver mi acceso y suscripción</a></aside>
+          <div class="section-title"><h2>Últimas observaciones por activo</h2><span>Precios &amp; actividad</span></div>
+          <p class="footnote">Muestra reciente de investigación. Una observación histórica no implica una señal actualmente activa.</p>
+          <div class="signal-grid" id="radar-items"><div class="skeleton" aria-label="Cargando observaciones"></div></div>
+        </section>
+        <section data-panel="alertas" aria-label="Alertas" hidden>
+          <div class="section-title"><h2>Historial de observaciones</h2><span>Consultas paginadas</span></div>
+          <p class="footnote">Detecciones, actualizaciones y seguimientos finalizados según los registros disponibles. En Shadow no son mensajes enviados.</p>
+          <div class="filter-chips" role="group" aria-label="Filtrar historial"><button type="button" data-history-filter="ALL" aria-pressed="true">Todas</button><button type="button" data-history-filter="GAP" aria-pressed="false">Precio desalineado</button><button type="button" data-history-filter="FLOW" aria-pressed="false">Actividad inusual</button><button type="button" data-history-filter="VERIFIED" aria-pressed="false">Verificadas</button><button type="button" data-history-filter="CLOSED" aria-pressed="false">Finalizadas</button></div>
+          <form id="history-filters" class="history-filters"><label>Fecha <input type="date" id="history-date" /></label><label>Activo <input type="search" id="history-ticker" placeholder="Ticker, por ejemplo NVDA.BA" maxlength="25" autocomplete="off" /></label><button class="button secondary" type="submit">Aplicar</button></form>
+          <div class="signal-grid" id="alert-items"></div><button id="history-more" class="button secondary load-more" hidden>Ver más observaciones</button>
+        </section>
+        <section data-panel="resultados" aria-label="Resultados" hidden>
+          <div class="section-title"><h2>Cómo evolucionó lo observado</h2><span>Evidencia registrada</span></div>
+          <p class="footnote">Precios: evolución del desalineamiento neto. Actividad: evolución del volumen relativo. Estos resultados no representan retornos de una inversión.</p>
+          <div id="result-summary" class="results-summary" aria-live="polite"></div><div class="signal-grid" id="result-items"></div>
+        </section>
+        <section data-panel="perfil" aria-label="Perfil" hidden>
+          <div class="profile-panel">
+            <h2>Tu cuenta, tus canales.</h2><p id="account-state">Sin sesión</p><p class="footnote">Datos consultados: <strong id="mode">Sin verificar</strong></p>
+            <div class="profile-actions"><a class="button" id="signin" href="index.html">Ingresar / gestionar acceso</a><button class="button secondary" id="signout" hidden>Cerrar sesión</button><button class="button secondary" id="install-app" hidden>Instalar A-Scanner</button><button class="button secondary" id="update-app" hidden>Actualizar A-Scanner</button></div>
+            <h2>Notificaciones</h2>
+            <div class="setting"><div><h3>Push en este dispositivo</h3><p id="push-state">Sin configurar. Podés usar la app sin Push.</p></div><div class="profile-actions"><button class="button secondary" id="enable-push" disabled>Habilitar</button><button class="button secondary" id="disable-push" disabled>Desactivar</button><button class="button secondary" id="test-push" hidden disabled>Enviar prueba a mi cuenta</button></div></div>
+            <div class="setting"><div><h3>Qué querés recibir</h3><p>Es un filtro de tus notificaciones. No modifica los criterios del scanner.</p></div><div class="notification-filters"><label for="preference-min">Relevancia mínima</label><select id="preference-min"><option value="ALL">Todas verificadas</option><option value="HIGH">Alta o superior</option><option value="VERY_HIGH">Muy alta</option></select><label><input id="preference-gap" type="checkbox" checked /> Precio desalineado</label><label><input id="preference-flow" type="checkbox" checked /> Actividad inusual</label><button class="button secondary" id="save-preferences" disabled>Guardar preferencias</button></div></div>
+            <div class="setting"><div><h3>Telegram · opcional</h3><p>También podés recibir por Telegram mediante el acceso existente. Desactivar esta preferencia no te elimina del grupo: administrá su membresía en Telegram.</p></div><button class="button secondary" id="telegram-toggle" disabled>También recibir por Telegram</button></div>
+            <p><a id="telegram-link" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>Abrir acceso personal a Telegram</a></p>
+            <p class="footnote">Para iPhone: Compartir → Agregar a inicio. La disponibilidad de Push depende del navegador y su configuración.</p>
+          </div>
+          <section class="trust-center" aria-labelledby="trust-title"><p class="eyebrow">CENTRO DE CONFIANZA</p><h2 id="trust-title">Cómo funciona A-Scanner</h2><ol><li>Monitorea los activos de su universo configurado.</li><li>Detecta desalineamientos de precio y actividad inusual.</li><li>Evalúa calidad, frescura, liquidez, persistencia y score según el tipo de observación.</li><li>Registra lo observado y distingue qué decisiones fueron verificadas por el scanner.</li><li>Realiza seguimiento de la métrica registrada.</li><li>Conserva la evolución disponible, incluso cuando faltan observaciones.</li></ol><p class="footnote">Un estado verificado no garantiza un movimiento futuro ni una operación ejecutable. Los registros de investigación no equivalen a señales notificables.</p><h3>Estado del sistema</h3><div id="system-state"><p class="meta">Sin verificar</p></div></section>
+        </section>
+        <footer class="app-footer"><p class="disclaimer">A-Scanner Ultra v8.1 · Production Beta. Herramienta de análisis y monitoreo. No constituye asesoramiento ni recomendación de compra o venta. Las anomalías pueden persistir o ampliarse. No garantiza ganancias.</p></footer>
+      </main>
     </div>
-
-
-    <script type="module">
-
-        import {
-
-            initializeApp
-
-        } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-
-
-        import {
-
-            getAuth,
-            onAuthStateChanged
-
-        } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-
-
-        const API_BASE =
-            "https://a-scanner-server.onrender.com";
-
-
-        const firebaseConfig = {
-
-            apiKey:
-                "AIzaSyAwWCCHsbAtAhTof-_M4ACa1uiQxc1CcWI",
-
-            authDomain:
-                "scanner-app-c00e9.firebaseapp.com",
-
-            projectId:
-                "scanner-app-c00e9",
-
-            storageBucket:
-                "scanner-app-c00e9.firebasestorage.app",
-
-            messagingSenderId:
-                "236724650270",
-
-            appId:
-                "1:236724650270:web:88d34f611a1154ff24890f"
-        };
-
-
-        const app =
-            initializeApp(
-                firebaseConfig
-            );
-
-
-        const auth =
-            getAuth(app);
-
-
-        const btn =
-            document.getElementById(
-                "btn-reclamar"
-            );
-
-
-        const status =
-            document.getElementById(
-                "status"
-            );
-
-
-        const linkContainer =
-            document.getElementById(
-                "link-container"
-            );
-
-
-        const vipLink =
-            document.getElementById(
-                "vip-link"
-            );
-
-
-        async function apiFetch(
-            user,
-            path,
-            options = {}
-        ) {
-
-            const token =
-                await user.getIdToken();
-
-
-            const response =
-                await fetch(
-                    `${API_BASE}${path}`,
-                    {
-                        ...options,
-
-                        headers: {
-
-                            "Content-Type":
-                                "application/json",
-
-                            Authorization:
-                                `Bearer ${token}`,
-
-                            ...(options.headers || {})
-                        }
-                    }
-                );
-
-
-            let data = {};
-
-            try {
-
-                data =
-                    await response.json();
-
-            } catch (_) {}
-
-
-            if (!response.ok) {
-
-                throw new Error(
-                    data.error ||
-                    "Error de acceso"
-                );
-            }
-
-
-            return data;
-        }
-
-
-        onAuthStateChanged(
-            auth,
-            async user => {
-
-                if (!user) {
-
-                    alert(
-                        "Iniciá sesión para acceder."
-                    );
-
-                    window.location.href =
-                        "index.html";
-
-                    return;
-                }
-
-
-                try {
-
-                    const estado =
-                        await apiFetch(
-                            user,
-                            "/mi-estado"
-                        );
-
-
-                    if (
-                        !estado.isPremium
-                    ) {
-
-                        alert(
-                            "Tu cuenta no posee una suscripción Ultra activa."
-                        );
-
-                        window.location.href =
-                            "index.html";
-
-                        return;
-                    }
-
-
-                    status.innerText =
-                        "Tu membresía está activa. Podés generar tu enlace personal.";
-
-
-                    btn.disabled =
-                        false;
-
-
-                    btn.innerText =
-                        "🔑 Generar mi acceso único";
-
-
-                } catch (error) {
-
-                    console.error(
-                        error
-                    );
-
-
-                    status.innerText =
-                        "No pudimos verificar tu cuenta.";
-                }
-            }
-        );
-
-
-        btn.addEventListener(
-            "click",
-            async () => {
-
-                const user =
-                    auth.currentUser;
-
-
-                if (!user) {
-                    return;
-                }
-
-
-                btn.disabled =
-                    true;
-
-
-                btn.innerText =
-                    "Generando acceso…";
-
-
-                try {
-
-                    const data =
-                        await apiFetch(
-                            user,
-                            "/generar-acceso-vip",
-                            {
-                                method:
-                                    "POST"
-                            }
-                        );
-
-
-                    vipLink.href =
-                        data.link;
-
-
-                    linkContainer.style.display =
-                        "block";
-
-
-                    btn.style.display =
-                        "none";
-
-
-                } catch (error) {
-
-                    console.error(
-                        error
-                    );
-
-
-                    alert(
-                        "❌ " +
-                        error.message
-                    );
-
-
-                    btn.disabled =
-                        false;
-
-
-                    btn.innerText =
-                        "🔑 Reintentar";
-                }
-            }
-        );
-
-    </script>
-
-</body>
-
+    <nav class="bottom-nav" aria-label="Navegación principal"><a href="#radar" aria-current="page"><span class="nav-icon" aria-hidden="true">◎</span>Radar</a><a href="#alertas"><span class="nav-icon" aria-hidden="true">⌁</span>Alertas</a><a href="#resultados"><span class="nav-icon" aria-hidden="true">▥</span>Resultados</a><a href="#perfil"><span class="nav-icon" aria-hidden="true">◉</span>Perfil</a></nav>
+    <noscript><p class="empty">Activá JavaScript para iniciar sesión y consultar el Radar.</p></noscript>
+    <script type="module" src="radar-app.js"></script>
+  </body>
 </html>
