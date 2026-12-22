@@ -1,0 +1,16 @@
+{
+  "name": "a-scanner-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "node tools/serve.mjs",
+    "demo": "node tools/serve.mjs --demo",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "jsdom": "^26.1.0"
+  },
+  "engines": {"node": ">=22"}
+}
