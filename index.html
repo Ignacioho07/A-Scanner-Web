@@ -1,878 +1,255 @@
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
-
-    <meta charset="UTF-8">
-
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
     <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        A-Scanner Ultra | Radar de Mercado
-    </title>
-
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0e11" />
     <meta
-        name="description"
-        content="A-Scanner monitorea CEDEARs y acciones argentinas para detectar desfasajes de precios y actividad inusual durante la rueda."
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap"
-        rel="stylesheet"
-    >
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
-</head>
-
-
-<body>
-
-<div class="bg-glow glow-red"></div>
-<div class="bg-glow glow-silver"></div>
-
-
-<nav class="navbar">
-
-    <div class="logo-container">
-
-        <div class="logo-lightbox">
-
-            <img
-                src="logo.png"
-                alt="A-Scanner Ultra"
-            >
-
-        </div>
-
-    </div>
-
-
-    <div class="nav-links">
-
-        <button
-            class="btn-login"
-            id="btn-ingresar"
-        >
-
-            <i
-                class="fa-solid fa-lock"
-                style="margin-right:5px;font-size:.8rem;"
-            ></i>
-
-            Ingresar
-
-        </button>
-
-    </div>
-
-</nav>
-
-
-<header class="hero">
-
-    <div class="hero-content">
-
-
-        <div class="badge">
-
-            <span class="pulse-dot"></span>
-
-            RADAR AUTOMÁTICO DE MERCADO
-
-        </div>
-
-
-        <h1>
-
-            A-Scanner monitorea
-            el mercado
-
-            <br>
-
-            <span class="text-gradient">
-                por vos.
-            </span>
-
-        </h1>
-
-
-        <p>
-
-            A-Scanner analiza automáticamente
-            CEDEARs y acciones argentinas
-            durante la rueda.
-
-            Detecta desfasajes relativos de precios
-            y actividad inusual,
-            y te avisa mediante alertas simples
-            directamente en Telegram.
-
-        </p>
-
-
-        <div class="cta-group">
-
-            <button
-                class="btn-primary"
-                id="btn-suscribirse"
-            >
-
-                Probar A-Scanner Ultra
-
-                <span class="price-tag">
-                    | $10.000/mes
-                </span>
-
-            </button>
-
-
-            <p class="garantia">
-
-                <i
-                    class="fa-solid fa-shield-halved"
-                ></i>
-
-                Alertas simples · Cancelá cuando quieras
-
+      name="description"
+      content="A-Scanner vigila precios y actividad del mercado y te explica lo que observa. App, historial y evidencia, con Telegram opcional."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>A-Scanner Ultra v8.1 · El mercado, con contexto</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="app-shell.css" />
+  </head>
+  <body class="landing-app">
+    <div class="landing-wrap">
+      <header class="landing-header">
+        <a class="brand" href="index.html"
+          ><span class="brand-symbol" aria-hidden="true">A/</span>A-SCANNER
+          <span class="pill">ULTRA v8.1</span></a
+        ><button class="button secondary" id="btn-ingresar">Ingresar</button>
+      </header>
+      <main>
+        <section class="hero-app">
+          <div>
+            <p class="eyebrow">TU ATENCIÓN, DONDE IMPORTA</p>
+            <h1>A-Scanner vigila<br />el mercado<br /><em>por vos.</em></h1>
+            <p>
+              Detecta actividad y desalineamientos fuera de lo habitual en
+              CEDEARs y acciones. Te explica lo observado y conserva la
+              evidencia para que puedas revisarla.
             </p>
-
-        </div>
-
-    </div>
-
-
-
-    <div class="hero-image-simulated">
-
-        <div class="telegram-alert">
-
-
-            <div class="alert-header">
-
-                <div class="tg-icon">
-
-                    <i
-                        class="fa-brands fa-telegram"
-                    ></i>
-
-                </div>
-
-                <span>
-                    A-Scanner Bot
-                </span>
-
-                <span class="alert-time">
-                    ahora
-                </span>
-
+            <div class="hero-actions">
+              <a class="button" href="radar.html"
+                >Abrir la app <span aria-hidden="true">↗</span></a
+              ><button class="button secondary" id="btn-suscribirse">
+                Conocer Ultra
+              </button>
             </div>
-
-
-            <div class="alert-body">
-
-
-                <strong class="alert-title">
-
-                    <i
-                        class="fa-solid fa-crosshairs"
-                    ></i>
-
-                    OPORTUNIDAD DETECTADA — AAPL
-
-                </strong>
-
-
-                <div class="alert-data">
-
-                    <span class="data-label">
-                        CCL mercado:
-                    </span>
-
-                    <span class="data-value">
-                        $1.520
-                    </span>
-
-                </div>
-
-
-                <div class="alert-data">
-
-                    <span class="data-label">
-                        CCL vía AAPL:
-                    </span>
-
-                    <span class="data-value">
-                        $1.493
-                    </span>
-
-                </div>
-
-
-                <div class="alert-data">
-
-                    <span class="data-label">
-                        Desfasaje estimado:
-                    </span>
-
-                    <span
-                        class="data-value highlight-text"
-                    >
-                        1,8%
-                    </span>
-
-                </div>
-
-
-                <div class="alert-divider"></div>
-
-
-                <div class="alert-action">
-
-                    Calidad de señal:
-
-                    <strong>
-                        ALTA
-                    </strong>
-
-                    <br><br>
-
-                    <small>
-                        Ejemplo ilustrativo.
-                    </small>
-
-                </div>
-
+            <p class="footnote">
+              En tu navegador o instalada en el teléfono. Telegram es opcional.
+            </p>
+          </div>
+          <div
+            class="product-preview"
+            aria-label="Vista conceptual de la aplicación, sin datos de mercado"
+          >
+            <div class="preview-header">
+              <span>A-SCANNER / RADAR</span><span>VISTA DE LA APP</span>
             </div>
-
-        </div>
-
-    </div>
-
-</header>
-
-
-
-<section class="features">
-
-
-    <div class="feature-card glass-panel">
-
-        <div class="icon-wrapper">
-
-            <i
-                class="fa-solid fa-magnifying-glass-dollar feature-icon"
-            ></i>
-
-        </div>
-
-
-        <h3>
-            A-Scanner GAP
-        </h3>
-
-
+            <div class="preview-line"></div>
+            <div class="preview-empty">
+              <p class="eyebrow">MENOS RUIDO. MÁS CONTEXTO.</p>
+              <h3>Lo que pasa.<br />Por qué llama la atención.</h3>
+              <p>
+                Precio desalineado<br />Actividad inusual<br />Evolución de las
+                observaciones
+              </p>
+              <span class="pill">Sin cotizaciones de ejemplo</span>
+            </div>
+            <div class="preview-line"></div>
+            <div class="preview-nav">
+              <span>◎ Radar</span><span>⌁ Alertas</span><span>▥ Resultados</span
+              ><span>◉ Perfil</span>
+            </div>
+          </div>
+        </section>
+        <section class="feature-grid" aria-label="Qué podés hacer">
+          <article>
+            <span class="number">01 / OBSERVAR</span>
+            <h2>Un radar que se entiende.</h2>
+            <p>
+              Tarjetas claras para identificar actividad inusual y precios
+              desalineados. El análisis avanzado está a un toque.
+            </p>
+          </article>
+          <article>
+            <span class="number">02 / COMPROBAR</span>
+            <h2>La evidencia queda.</h2>
+            <p>
+              Consultá el historial y la evolución registrada. Cuando faltan
+              observaciones, te lo decimos.
+            </p>
+          </article>
+          <article>
+            <span class="number">03 / ELEGIR</span>
+            <h2>Tus propios canales.</h2>
+            <p>
+              La app es el centro. Push, cuando esté configurado en tu
+              dispositivo, y Telegram como integración opcional.
+            </p>
+          </article>
+        </section>
+        <section>
+          <p class="eyebrow">A-SCANNER ULTRA</p>
+          <h2>Todo el contexto, en un lugar.</h2>
+          <p class="muted">
+              Membresía actual: <span data-subscription-price>consultá condiciones</span>. Conservamos el proceso de
+            suscripción existente con Mercado Pago.
+          </p>
+          <p class="footnote">
+            A-Scanner no opera por vos. Una anomalía puede persistir, reducirse
+            o ampliarse. No constituye una recomendación de compra o venta.
+          </p>
+        </section>
+      </main>
+      <footer class="landing-footer">
         <p>
-
-            Compara CEDEARs con su activo
-            en Estados Unidos,
-            su ratio confirmado y la referencia
-            del mercado para detectar
-            desfasajes relativos.
-
+          A-Scanner Ultra v8.1 — Production Beta · Herramienta de análisis y
+          monitoreo. No garantiza ganancias ni resultados futuros.
         </p>
-
-    </div>
-
-
-
-    <div class="feature-card glass-panel">
-
-        <div class="icon-wrapper">
-
-            <i
-                class="fa-solid fa-chart-column feature-icon"
-            ></i>
-
-        </div>
-
-
-        <h3>
-            A-Scanner FLOW
-        </h3>
-
-
+        <p>También disponible: Telegram, desde Perfil → Notificaciones.</p>
         <p>
-
-            Detecta actividad y volumen
-            inusual en acciones argentinas,
-            sin asumir quién está detrás
-            del movimiento.
-
+          <a
+            href="https://t.me/SoporteAScannerUltra"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Hablar con soporte</a
+          >
+          · Diseño y Tecnología: Estudio LXIX
         </p>
-
+      </footer>
     </div>
-
-
-
-    <div class="feature-card glass-panel">
-
-        <div class="icon-wrapper">
-
-            <i
-                class="fa-brands fa-telegram feature-icon"
-            ></i>
-
-        </div>
-
-
-        <h3>
-            Telegram en tiempo real
-        </h3>
-
-
-        <p>
-
-            No necesitás mirar otra plataforma
-            durante toda la rueda.
-
-            A-Scanner analiza el mercado
-            y te avisa cuando encuentra
-            algo relevante.
-
-        </p>
-
-    </div>
-
-</section>
-
-
-
-<div
-    id="auth-modal"
-    class="modal"
->
-
-    <div class="modal-content glass-panel">
-
-
-        <span class="close-modal">
-
-            <i
-                class="fa-solid fa-xmark"
-            ></i>
-
+    <div
+      id="auth-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="modal"
+    >
+      <div class="modal-content glass-panel">
+        <span
+          class="close-modal"
+          role="button"
+          tabindex="0"
+          aria-label="Cerrar acceso"
+        >
+          <i class="fa-solid fa-xmark"></i>
         </span>
 
-
         <div class="modal-header">
+          <i class="fa-solid fa-lock auth-icon"></i>
 
-            <i
-                class="fa-solid fa-lock auth-icon"
-            ></i>
-
-            <h2 id="modal-title">
-                Ingresar
-            </h2>
-
+          <h2 id="modal-title">Ingresar</h2>
         </div>
 
-
-        <p
-            class="modal-subtitle"
-            id="modal-desc"
-        >
-
-            Ingresá a tu cuenta
-            o creá una nueva para continuar.
-
+        <p class="modal-subtitle" id="modal-desc">
+          Ingresá a tu cuenta o creá una nueva para continuar.
         </p>
-
 
         <div class="input-group">
+          <i class="fa-regular fa-envelope input-icon"></i>
 
-            <i
-                class="fa-regular fa-envelope input-icon"
-            ></i>
-
-            <input
-                type="email"
-                id="email-input"
-                class="input-dark"
-                placeholder="tu-email@gmail.com"
-                autocomplete="email"
-            >
-
+          <input
+            type="email"
+            id="email-input"
+            class="input-dark"
+            placeholder="tu-email@gmail.com"
+            autocomplete="email"
+          />
         </div>
-
 
         <div class="input-group">
+          <i class="fa-solid fa-key input-icon"></i>
 
-            <i
-                class="fa-solid fa-key input-icon"
-            ></i>
-
-            <input
-                type="password"
-                id="password-input"
-                class="input-dark"
-                placeholder="Contraseña"
-                autocomplete="current-password"
-            >
-
+          <input
+            type="password"
+            id="password-input"
+            class="input-dark"
+            placeholder="Contraseña"
+            autocomplete="current-password"
+          />
         </div>
 
-
         <p
-            id="forgot-password"
-            style="
-                text-align:right;
-                color:var(--platinum-dark);
-                font-size:.8rem;
-                cursor:pointer;
-                margin-top:-10px;
-                margin-bottom:15px;
-            "
+          id="forgot-password"
+          style="
+            text-align: right;
+            color: var(--platinum-dark);
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: -10px;
+            margin-bottom: 15px;
+          "
         >
-
-            ¿Olvidaste tu contraseña?
-
+          ¿Olvidaste tu contraseña?
         </p>
 
+        <div class="input-group" id="confirm-group" style="display: none">
+          <i class="fa-solid fa-shield-halved input-icon"></i>
 
-        <div
-            class="input-group"
-            id="confirm-group"
-            style="display:none;"
-        >
-
-            <i
-                class="fa-solid fa-shield-halved input-icon"
-            ></i>
-
-            <input
-                type="password"
-                id="confirm-password-input"
-                class="input-dark"
-                placeholder="Confirmar contraseña"
-                autocomplete="new-password"
-            >
-
+          <input
+            type="password"
+            id="confirm-password-input"
+            class="input-dark"
+            placeholder="Confirmar contraseña"
+            autocomplete="new-password"
+          />
         </div>
 
-
-        <button
-            class="btn-primary full-width"
-            id="btn-auth-action"
-        >
-            Iniciar sesión
+        <button class="btn-primary full-width" id="btn-auth-action">
+          Iniciar sesión
         </button>
 
-
         <button
-            id="btn-logout"
-            style="
-                display:none;
-                width:100%;
-                margin-top:15px;
-                background:transparent;
-                border:1px solid var(--graphite-border);
-                color:var(--platinum-dark);
-                padding:12px;
-                border-radius:8px;
-                cursor:pointer;
-            "
+          id="btn-logout"
+          style="
+            display: none;
+            width: 100%;
+            margin-top: 15px;
+            background: transparent;
+            border: 1px solid var(--graphite-border);
+            color: var(--platinum-dark);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+          "
         >
-            Cerrar sesión
+          Cerrar sesión
         </button>
 
+        <p class="auth-toggle" id="auth-toggle-text">
+          ¿No tenés cuenta?
 
-        <p
-            class="auth-toggle"
-            id="auth-toggle-text"
-        >
-
-            ¿No tenés cuenta?
-
-            <span id="toggle-link">
-                Crear una aquí
-            </span>
-
+          <span id="toggle-link"> Crear una aquí </span>
         </p>
-
 
         <div class="auth-divider">
-            <span>o</span>
+          <span>o</span>
         </div>
 
+        <button class="btn-google full-width" id="btn-google">
+          <img
+            src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg"
+            alt="Google"
+            style="width: 20px"
+          />
 
-        <button
-            class="btn-google full-width"
-            id="btn-google"
-        >
-
-            <img
-                src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg"
-                alt="Google"
-                style="width:20px;"
-            >
-
-            Continuar con Google
-
+          Continuar con Google
         </button>
-
+      </div>
     </div>
 
-</div>
-
-
-
-<section class="faq-section">
-
-    <div class="container">
-
-
-        <h2 class="section-title">
-
-            Preguntas frecuentes
-
-        </h2>
-
-
-        <p class="section-subtitle">
-
-            Lo esencial para entender
-            cómo funciona A-Scanner Ultra.
-
-        </p>
-
-
-        <div class="faq-container">
-
-
-            <div class="faq-item">
-
-                <button class="faq-question">
-
-                    <span>
-                        ¿Qué es A-Scanner Ultra?
-                    </span>
-
-                    <i class="arrow-icon">
-                        ▼
-                    </i>
-
-                </button>
-
-
-                <div class="faq-answer">
-
-                    <p>
-
-                        A-Scanner es un radar automático
-                        especializado en CEDEARs y
-                        acciones argentinas.
-
-                        Analiza datos durante la rueda
-                        y busca desfasajes relativos
-                        de precios y actividad inusual.
-
-                        Cuando detecta una situación
-                        relevante, envía una alerta
-                        sencilla por Telegram.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="faq-item">
-
-                <button class="faq-question">
-
-                    <span>
-                        ¿A-Scanner me dice qué comprar?
-                    </span>
-
-                    <i class="arrow-icon">
-                        ▼
-                    </i>
-
-                </button>
-
-
-                <div class="faq-answer">
-
-                    <p>
-
-                        A-Scanner no intenta adivinar
-                        el futuro ni garantiza que
-                        un activo vaya a subir.
-
-                        Detecta situaciones objetivas
-                        que se salen de determinados
-                        parámetros y te muestra
-                        qué encontró para que puedas
-                        analizarlo con más información.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="faq-item">
-
-                <button class="faq-question">
-
-                    <span>
-                        ¿Necesito ser experto en finanzas?
-                    </span>
-
-                    <i class="arrow-icon">
-                        ▼
-                    </i>
-
-                </button>
-
-
-                <div class="faq-answer">
-
-                    <p>
-
-                        No.
-
-                        El motor utiliza métricas
-                        cuantitativas internamente,
-                        pero las alertas están diseñadas
-                        para explicar en lenguaje simple
-                        qué ocurrió, cuánto se desvió
-                        el activo y qué calidad tiene
-                        la señal.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="faq-item">
-
-                <button class="faq-question">
-
-                    <span>
-                        ¿Cuántas alertas voy a recibir?
-                    </span>
-
-                    <i class="arrow-icon">
-                        ▼
-                    </i>
-
-                </button>
-
-
-                <div class="faq-answer">
-
-                    <p>
-
-                        No existe una cantidad fija.
-
-                        Algunas ruedas pueden presentar
-                        varias anomalías y otras
-                        prácticamente ninguna.
-
-                        A-Scanner prioriza no emitir
-                        una señal cuando la calidad
-                        de los datos no es suficiente.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="faq-item">
-
-                <button class="faq-question">
-
-                    <span>
-                        ¿Cómo funciona la suscripción?
-                    </span>
-
-                    <i class="arrow-icon">
-                        ▼
-                    </i>
-
-                </button>
-
-
-                <div class="faq-answer">
-
-                    <p>
-
-                        La membresía cuesta
-                        $10.000 ARS por mes
-                        y se procesa mediante
-                        Mercado Pago.
-
-                        La activación del acceso
-                        se realiza automáticamente
-                        cuando Mercado Pago confirma
-                        la suscripción.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="faq-item">
-
-                <button class="faq-question">
-
-                    <span>
-                        ¿A-Scanner garantiza ganancias?
-                    </span>
-
-                    <i class="arrow-icon">
-                        ▼
-                    </i>
-
-                </button>
-
-
-                <div class="faq-answer">
-
-                    <p>
-
-                        No.
-
-                        A-Scanner es una herramienta
-                        de análisis y monitoreo.
-
-                        Una anomalía puede corregirse
-                        de distintas maneras,
-                        mantenerse o incluso ampliarse.
-
-                        El objetivo es ayudarte a
-                        detectar información relevante
-                        más rápido, no garantizar
-                        resultados.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<section class="contact-section">
-
-    <div class="container contact-box">
-
-
-        <div class="contact-content">
-
-            <h3>
-                ¿Te quedó alguna duda?
-            </h3>
-
-            <p>
-
-                Podés hablar directamente
-                con soporte antes de suscribirte.
-
-            </p>
-
-        </div>
-
-
-        <div class="contact-action">
-
-            <a
-                href="https://t.me/SoporteAScannerUltra"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-contact"
-            >
-
-                💬 Hablar con soporte
-
-            </a>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-
-<footer class="site-footer">
-
-    <p>
-        © 2026 A-Scanner Ultra.
-        Todos los derechos reservados.
-    </p>
-
-    <p>
-        A-Scanner es una herramienta
-        de análisis y monitoreo de mercado.
-        No garantiza resultados futuros.
-    </p>
-
-    <p class="footer-credits">
-
-        Diseño y Tecnología:
-
-        <strong>
-            Estudio LXIX
-        </strong>
-
-    </p>
-
-</footer>
-
-
-<script src="app.js"></script>
-
-<script
-    type="module"
-    src="auth.js"
-></script>
-
-
-</body>
-
+    <script src="app.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="pwa.js"></script>
+  </body>
 </html>
