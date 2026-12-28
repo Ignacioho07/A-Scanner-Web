@@ -39,3 +39,6 @@ export function createDemoApi() {
   };
   return {api,replay(type){kind=type;stage=0;},advance(){stage=Math.min(3,stage+1);return stage;},setStage(value){stage=value;},reset(){stage=3;kind=null;},setMarket(value){market=value==="CLOSED"?"CLOSED":"OPEN";},get stage(){return stage;}};
 }
+
+
+

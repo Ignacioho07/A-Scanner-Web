@@ -12,5 +12,7 @@
     "esbuild": "^0.25.12",
     "jsdom": "^26.1.0"
   },
-  "engines": {"node": ">=22"}
+  "engines": {
+    "node": ">=22"
+  }
 }
