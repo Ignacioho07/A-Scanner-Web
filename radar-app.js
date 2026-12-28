@@ -11,5 +11,5 @@ async function api(path,options={}) {
   const response=await fetch(`${API_BASE}${path}`,{...options,cache:"no-store",signal:abortController.signal,headers:{"Content-Type":"application/json",...options.headers,Authorization:`Bearer ${token}`}});
   const data=response.status===204?{}:await response.json();if(!response.ok)throw Object.assign(Error("No se pudo completar la consulta"),{status:response.status});return data;
 }
-const controller=createAppController({api,pushAvailable:available=>pushCapability({available}),onSignOut:()=>signOut(auth),onEnablePush:async account=>enablePush({firebaseApp,api,registration:await registerPwa(),available:account?.push_available}),onDisablePush:()=>disablePush({api,firebaseApp})});
+const controller=createAppController({api,privateBeta:true,pushAvailable:available=>pushCapability({available}),onSignOut:()=>signOut(auth),onEnablePush:async account=>enablePush({firebaseApp,api,registration:await registerPwa(),available:account?.push_available}),onDisablePush:()=>disablePush({api,firebaseApp})});
 onAuthStateChanged(auth,user=>{abortController.abort();abortController=new AbortController();currentUser=user;controller.start(user);});

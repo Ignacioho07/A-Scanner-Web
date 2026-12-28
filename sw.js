@@ -1,5 +1,5 @@
 /* Static allowlist only: no API, Firebase, authorization, images of user data or runtime responses. */
-const CACHE = "a-scanner-shell-v81-beta1";
+const CACHE = "a-scanner-shell-v81-private1";
 const ASSETS = [
   "offline.html",
   "app-shell.css",

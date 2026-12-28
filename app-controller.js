@@ -13,23 +13,24 @@ export function historyQuery({type="",state="",date="",ticker="",cursor=""}={}) 
   if(typeof cursor==="string"&&cursor.length<=2000&&cursor)q.set("cursor",cursor);
   return `/v1/alerts?${q}`;
 }
-export function createAppController({api,window:win=globalThis.window,document:doc=globalThis.document,onSignOut=async()=>{},pushAvailable=()=>false,onEnablePush=async()=>{},onDisablePush=async()=>{},demo=false}={}) {
+export function createAppController({api,window:win=globalThis.window,document:doc=globalThis.document,onSignOut=async()=>{},pushAvailable=()=>false,onEnablePush=async()=>{},onDisablePush=async()=>{},demo=false,privateBeta=false}={}) {
   if(typeof api!=="function")throw Error("API requerida");
   let user=null,account=null,prefs=null,generation=0,historyGeneration=0,market=null,history=[],cursor=null,filter={};
+  const hasAccess=()=>account?.isPremium===true || account?.beta_access===true;
   const el=id=>doc.getElementById(id),status=el("app-status");
   const notice=(message,error=false)=>{status.className=error?"notice error":"notice";status.textContent=message;};
   function clear(){generation++;historyGeneration++;account=null;prefs=null;market=null;history=[];cursor=null;for(const id of ["radar-items","alert-items","result-items","result-summary","radar-summary"]){el(id)?.replaceChildren();el(id)?.removeAttribute("aria-busy");}el("history-more").hidden=true;el("plan-offer").hidden=true;el("last-observation").textContent="Sin observación disponible";el("market-state").textContent="Estado de rueda sin verificar";el("monitored-assets").textContent="Activos monitoreados: sin verificar";el("telegram-link").hidden=true;el("telegram-link").removeAttribute("href");renderSystem();updateProfile();}
   function updateProfile(){
-    el("account-state").textContent=account?.isPremium?"Membresía Premium activa":user?"Sin membresía Premium activa":"Sin sesión";
+    el("account-state").textContent=account?.beta_access?"Acceso privado autorizado":account?.isPremium?"Membresía Premium activa":user?"Sin membresía Premium activa":"Sin sesión";
     el("mode").textContent=account?.mode || "Sin verificar";
-    const available=!demo && account?.isPremium && pushAvailable(account?.push_available);
+    const available=!privateBeta && !demo && account?.isPremium && pushAvailable(account?.push_available);
     el("enable-push").disabled=!available;el("disable-push").disabled=!prefs?.push || demo;
     el("push-state").textContent=prefs?.push?"Preferencia Push activa. Revisá también el permiso de este dispositivo.":available?"Desactivado. Sólo pediremos permiso cuando lo habilites.":"Push no está disponible o todavía no fue configurado. La app sigue disponible.";
-    el("telegram-toggle").disabled=demo || !account?.isPremium || account?.mode!=="LIVE";
-    el("telegram-toggle").textContent=account?.mode==="SHADOW"?"No disponible durante Shadow":prefs?.telegram?"Desactivar preferencia Telegram":"También recibir por Telegram";
+    el("telegram-toggle").disabled=privateBeta || demo || !account?.isPremium || account?.mode!=="LIVE";
+    el("telegram-toggle").textContent=privateBeta?"No disponible en beta de lectura":account?.mode==="SHADOW"?"No disponible durante Shadow":prefs?.telegram?"Desactivar preferencia Telegram":"También recibir por Telegram";
     el("preference-min").value=prefs?.min_relevance || "ALL";
     for(const type of ["GAP","FLOW"])el(`preference-${type.toLowerCase()}`).checked=(prefs?.types || ["GAP","FLOW"]).includes(type);
-    el("save-preferences").disabled=!user;
+    el("save-preferences").disabled=privateBeta || !user;
     el("test-push").hidden=demo || account?.can_test_notifications!==true;
     el("test-push").disabled=!available;
   }
@@ -67,14 +68,14 @@ export function createAppController({api,window:win=globalThis.window,document:d
     el("history-more").hidden=!cursor;el("history-more").disabled=false;
   }
   function renderResults(data){renderAggregates(el("result-summary"),data.aggregates);if(data.items?.length)renderList(el("result-items"),data.items,{result:true});else{el("result-items").removeAttribute("aria-busy");el("result-items").replaceChildren(contextualEmpty({kind:"resultados"}));}}
-  const humanError=(error,section)=>error?.status===401?"Tu sesión venció. Volvé a ingresar.":error?.status===403?"Tu membresía Premium no está activa.":error?.status===429?"Hiciste varias consultas seguidas. Esperá un momento para intentar de nuevo.":`No pudimos actualizar ${section}. Intentá de nuevo.`;
-  async function loadHistory(append=false){if(!account?.isPremium)return;const run=generation,historyRun=++historyGeneration;el("history-more").disabled=true;if(!append)skeletons(el("alert-items"));try{const data=await api(historyQuery({...filter,cursor:append?cursor:""}));if(run!==generation||historyRun!==historyGeneration)return;renderHistory(data,append);selectTab();}catch(error){if(run!==generation||historyRun!==historyGeneration)return;if([401,403].includes(error?.status))clear();el("alert-items").removeAttribute("aria-busy");el("alert-items").replaceChildren(emptyState(humanError(error,"el historial")));el("history-more").hidden=true;}finally{el("history-more").disabled=false;}}
+  const humanError=(error,section)=>error?.status===401?"Tu sesión venció. Volvé a ingresar.":error?.status===403?(privateBeta?"Acceso privado: cuenta no invitada o email sin verificar.":"Tu membresía Premium no está activa."):error?.status===429?"Hiciste varias consultas seguidas. Esperá un momento para intentar de nuevo.":`No pudimos actualizar ${section}. Intentá de nuevo.`;
+  async function loadHistory(append=false){if(!hasAccess())return;const run=generation,historyRun=++historyGeneration;el("history-more").disabled=true;if(!append)skeletons(el("alert-items"));try{const data=await api(historyQuery({...filter,cursor:append?cursor:""}));if(run!==generation||historyRun!==historyGeneration)return;renderHistory(data,append);selectTab();}catch(error){if(run!==generation||historyRun!==historyGeneration)return;if([401,403].includes(error?.status))clear();el("alert-items").removeAttribute("aria-busy");el("alert-items").replaceChildren(emptyState(humanError(error,"el historial")));el("history-more").hidden=true;}finally{el("history-more").disabled=false;}}
   async function refresh(){
     const run=++generation;if(!user)return;notice("Consultando tus observaciones…");el("refresh").disabled=true;
     for(const id of ["radar-items","alert-items","result-items"])skeletons(el(id));
     try{
       const [me,preferences]=await Promise.all([api("/v1/me"),api("/v1/notification-preferences")]);if(run!==generation)return;account=me;prefs=preferences;updateProfile();
-      if(!account.isPremium){for(const id of ["radar-items","alert-items","result-items"]){el(id).removeAttribute("aria-busy");el(id).replaceChildren(accessState(false));}el("plan-offer").hidden=false;notice("Tu cuenta está conectada.");return;}
+      if(!hasAccess()){for(const id of ["radar-items","alert-items","result-items"]){el(id).removeAttribute("aria-busy");el(id).replaceChildren(accessState(false));}el("plan-offer").hidden=privateBeta;notice("Tu cuenta está conectada.");return;}
       el("plan-offer").hidden=true;
       const responses=await Promise.allSettled([api("/v1/radar"),api(historyQuery(filter)),api("/v1/results?limit=30"),api("/v1/system-status")]);if(run!==generation)return;
       if(responses.some(r=>r.status==="rejected"&&[401,403].includes(r.reason?.status)))throw responses.find(r=>r.status==="rejected"&&[401,403].includes(r.reason?.status)).reason;

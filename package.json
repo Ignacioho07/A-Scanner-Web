@@ -6,7 +6,8 @@
     "test": "node --test tests/*.test.js",
     "start": "node tools/serve.mjs",
     "demo": "node tools/serve.mjs --demo",
-    "build": "node tools/build.mjs"
+    "build": "node tools/build.mjs",
+    "build:private": "node tools/build-private.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.12",
