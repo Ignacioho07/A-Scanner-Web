@@ -108,6 +108,15 @@ export function card(item, { result = false } = {}) {
   const observations=item.persistence?.observations ?? item.data_quality?.persistence_count ?? item.technical_metrics?.persistence_cycles;
   if(Number.isInteger(observations) && observations>=0)detail.append(text("span",` · Persistencia: ${observations} observaciones`));
   root.append(detail);
+  const guide=text("div","","signal-guide");
+  const state=uxState(item);
+  guide.append(text("strong",state==="OBSERVING"?"En evaluación — no es una señal operativa":state==="CLOSED"?"Seguimiento terminado": "Señal para revisar"));
+  guide.append(text("p",state==="OBSERVING"?"Todavía no pasó todos los controles. Podés observar su evolución sin tomar una decisión sólo por esta detección.":state==="CLOSED"?"Es un registro histórico; no indica una oportunidad vigente.":"Pasó los filtros del scanner en el momento indicado. Revisá la cotización actual, costos y liquidez. No determina si corresponde comprar o vender."));
+  guide.append(text("p",item.type==="FLOW"?"Más volumen significa que hubo más actividad de negociación, no necesariamente más compradores ni una suba futura.":"El precio local difiere de la referencia calculada. La diferencia no es una ganancia garantizada y puede cambiar rápidamente.","meta"));
+  root.append(guide);
+  if(typeof item.ticker==="string"&&/^[A-Z0-9][A-Z0-9.-]{0,23}\.BA$/.test(item.ticker)){
+    const link=text("a","Consultar cotización ↗","asset-link");link.href="https://finance.yahoo.com/quote/"+encodeURIComponent(item.ticker)+"/";link.target="_blank";link.rel="noopener noreferrer";root.append(link,text("p","Yahoo Finance · Puede tener demora. No ejecuta una compra.","footnote"));
+  }
   const explain=item.explanations || {};
   const why=text("div","","explanations");
   for(const [title,body] of [["¿Qué observó A-Scanner?",explain.observed || item.plain_summary],["¿Por qué llama la atención?",explain.attention || item.explanation],["¿Qué NO significa?",explain.does_not_mean || "Esta observación no implica que el precio necesariamente vaya a subir o bajar. No es una recomendación de compra o venta."]]) {why.append(text("h4",title),text("p",body || "No se registró contexto suficiente."));}

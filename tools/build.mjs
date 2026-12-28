@@ -5,7 +5,7 @@ import {fileURLToPath} from "node:url";
 import {injectDemo} from "./serve.mjs";
 const root=fileURLToPath(new URL("../",import.meta.url));
 // Explicit production allowlist. No demo, review tools, test files, credentials, or node_modules.
-const productionFiles=["index.html","radar.html","exito.html","style.css","app-shell.css","app.js","auth.js","firebase-client.js","app-config.js","radar-app.js","app-controller.js","ui.js","push.js","pwa.js","sw.js","manifest.webmanifest","offline.html","logo.png","cocos.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"];
+const productionFiles=["index.html","radar.html","exito.html","style.css","app-shell.css","app.js","auth.js","firebase-client.js","app-config.js","radar-app.js","app-controller.js","ui.js","push.js","beta-push.js","pwa.js","sw.js","manifest.webmanifest","offline.html","logo.png","cocos.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"];
 await mkdir(path.join(root,"dist"),{recursive:true});
 // Do not delete arbitrary directories; fail if a previous build contains an unexpected entry.
 for(const file of productionFiles){const destination=path.join(root,"dist",file);await mkdir(path.dirname(destination),{recursive:true});await copyFile(path.join(root,file),destination);}

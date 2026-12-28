@@ -29,6 +29,7 @@ async function boot({ premium = true, fail = false } = {}) {
     auth: {},
     ...ui,
     createAppController:options=>createAppController({...options,window:dom.window,document:dom.window.document}),
+    setupBetaPush:()=>({refresh:async()=>{},revoke:async()=>{}}),
     pushCapability: () => false,
     enablePush: () => {
       throw Error("push not expected");

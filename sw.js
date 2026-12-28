@@ -1,5 +1,5 @@
 /* Static allowlist only: no API, Firebase, authorization, images of user data or runtime responses. */
-const CACHE = "a-scanner-shell-v81-private2";
+const CACHE = "a-scanner-shell-v81-private3";
 const ASSETS = [
   "offline.html",
   "app-shell.css",
@@ -7,6 +7,7 @@ const ASSETS = [
   "radar-app.js",
   "app-controller.js",
   "push.js",
+  "beta-push.js",
   "pwa.js",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -64,8 +65,8 @@ self.addEventListener("push", (event) => {
   const id=/^[a-f0-9]{32}$/.test(payload.data.alertId || "")?payload.data.alertId:null;
   const url=new URL(`radar.html#alertas${id?`?alert=${id}`:""}`,self.registration.scope).href;
   event.waitUntil(
-    self.registration.showNotification("A-Scanner · Nueva observación", {
-      body: "Abrí la app para consultar los detalles con tu sesión.",
+    self.registration.showNotification(payload.data.kind==="ASCANNER_TEST"?"A-Scanner · Prueba de aviso":"A-Scanner · Nueva señal verificada", {
+      body: payload.data.kind==="ASCANNER_TEST"?"Prueba técnica: no es una alerta de mercado.":"Abrí la app para consultar los detalles y la hora de la señal.",
       icon: "icons/icon-192.png",
       badge: "icons/icon-192.png",
         tag: id?`a-scanner-${id}`:"a-scanner-test",
