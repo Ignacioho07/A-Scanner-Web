@@ -12,4 +12,4 @@ async function api(path,options={}) {
   const data=response.status===204?{}:await response.json();if(!response.ok)throw Object.assign(Error("No se pudo completar la consulta"),{status:response.status});return data;
 }
 const controller=createAppController({api,privateBeta:true,pushAvailable:available=>pushCapability({available}),onSignOut:()=>signOut(auth),onEnablePush:async account=>enablePush({firebaseApp,api,registration:await registerPwa(),available:account?.push_available}),onDisablePush:()=>disablePush({api,firebaseApp})});
-onAuthStateChanged(auth,user=>{abortController.abort();abortController=new AbortController();currentUser=user;controller.start(user);});
+onAuthStateChanged(auth,user=>{abortController.abort();abortController=new AbortController();currentUser=user;controller.start(user);if(!user&&typeof location.replace==="function"&&location.protocol==="https:")location.replace("index.html");});

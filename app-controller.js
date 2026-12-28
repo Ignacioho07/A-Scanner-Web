@@ -18,11 +18,14 @@ export function createAppController({api,window:win=globalThis.window,document:d
   let user=null,account=null,prefs=null,generation=0,historyGeneration=0,market=null,history=[],cursor=null,filter={};
   const hasAccess=()=>account?.isPremium===true || account?.beta_access===true;
   const el=id=>doc.getElementById(id),status=el("app-status");
+  if(privateBeta){el("commercial-settings").hidden=true;el("beta-notification-info").hidden=false;}
   const notice=(message,error=false)=>{status.className=error?"notice error":"notice";status.textContent=message;};
   function clear(){generation++;historyGeneration++;account=null;prefs=null;market=null;history=[];cursor=null;for(const id of ["radar-items","alert-items","result-items","result-summary","radar-summary"]){el(id)?.replaceChildren();el(id)?.removeAttribute("aria-busy");}el("history-more").hidden=true;el("plan-offer").hidden=true;el("last-observation").textContent="Sin observación disponible";el("market-state").textContent="Estado de rueda sin verificar";el("monitored-assets").textContent="Activos monitoreados: sin verificar";el("telegram-link").hidden=true;el("telegram-link").removeAttribute("href");renderSystem();updateProfile();}
   function updateProfile(){
-    el("account-state").textContent=account?.beta_access?"Acceso privado autorizado":account?.isPremium?"Membresía Premium activa":user?"Sin membresía Premium activa":"Sin sesión";
-    el("mode").textContent=account?.mode || "Sin verificar";
+    el("account-state").textContent=privateBeta?(account?.beta_access?"Acceso privado autorizado":user?"Acceso pendiente de verificar":"Sin sesión"):account?.beta_access?"Acceso privado autorizado":account?.isPremium?"Membresía Premium activa":user?"Sin membresía Premium activa":"Sin sesión";
+    el("account-email").textContent=user?.email || "";
+    el("access-description").textContent=privateBeta?(account?.beta_access?"Tenés acceso a Radar, Alertas y Resultados. No necesitás pagar.":user?"Verificá tu conexión o cambiá de cuenta. No se requiere membresía.":"Ingresá con tu correo invitado."):account?.isPremium?"Acceso completo activo.":"Gestioná tu acceso desde el inicio.";
+    el("mode").textContent=account?.mode==="LIVE"?"Registros reales":account?.mode==="SHADOW"?"Modo de investigación": "Sin verificar";
     const available=!privateBeta && !demo && account?.isPremium && pushAvailable(account?.push_available);
     el("enable-push").disabled=!available;el("disable-push").disabled=!prefs?.push || demo;
     el("push-state").textContent=prefs?.push?"Preferencia Push activa. Revisá también el permiso de este dispositivo.":available?"Desactivado. Sólo pediremos permiso cuando lo habilites.":"Push no está disponible o todavía no fue configurado. La app sigue disponible.";
@@ -43,6 +46,8 @@ export function createAppController({api,window:win=globalThis.window,document:d
     const tab=["radar","alertas","resultados","perfil"].includes(key)?key:"radar";
     for(const panel of doc.querySelectorAll("[data-panel]"))panel.hidden=panel.dataset.panel!==tab;
     for(const link of doc.querySelectorAll(".bottom-nav a")){if(link.hash===`#${tab}`)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");}
+    const headings={radar:["Radar","Seguí las observaciones del mercado."],alertas:["Alertas","Consultá el historial de señales."],resultados:["Resultados","Observá cómo evolucionaron las detecciones."],perfil:["Mi cuenta","Gestioná tu acceso y conocé el sistema."]};
+    el("page-title").textContent=headings[tab][0];el("page-subtitle").textContent=headings[tab][1];
     doc.title=`${({radar:"Radar",alertas:"Alertas",resultados:"Resultados",perfil:"Perfil"})[tab]} · A-Scanner Ultra v8.1`;
     const id=deepLinkId(win.location.hash);
     for(const card of doc.querySelectorAll("[data-alert-id]")){const selected=card.dataset.alertId===id;card.classList.toggle("deep-linked",selected);if(selected&&!card.closest("[hidden]")){card.focus({preventScroll:true});card.scrollIntoView?.({block:"center",behavior:"auto"});}}
@@ -68,24 +73,24 @@ export function createAppController({api,window:win=globalThis.window,document:d
     el("history-more").hidden=!cursor;el("history-more").disabled=false;
   }
   function renderResults(data){renderAggregates(el("result-summary"),data.aggregates);if(data.items?.length)renderList(el("result-items"),data.items,{result:true});else{el("result-items").removeAttribute("aria-busy");el("result-items").replaceChildren(contextualEmpty({kind:"resultados"}));}}
-  const humanError=(error,section)=>error?.status===401?"Tu sesión venció. Volvé a ingresar.":error?.status===403?(privateBeta?"Acceso privado: cuenta no invitada o email sin verificar.":"Tu membresía Premium no está activa."):error?.status===429?"Hiciste varias consultas seguidas. Esperá un momento para intentar de nuevo.":`No pudimos actualizar ${section}. Intentá de nuevo.`;
+  const humanError=(error,section)=>error?.status===401?"Tu sesión venció. Volvé a ingresar.":error?.status===403?(privateBeta?"Acceso privado: cuenta no invitada o email sin verificar.":"Tu membresía Premium no está activa."):error?.status===503&&privateBeta?"No pudimos conectar con Firebase. No es un problema de membresía. Reintentá más tarde.":error?.status===429?"Hiciste varias consultas seguidas. Esperá un momento para intentar de nuevo.":`No pudimos actualizar ${section}. Intentá de nuevo.`;
   async function loadHistory(append=false){if(!hasAccess())return;const run=generation,historyRun=++historyGeneration;el("history-more").disabled=true;if(!append)skeletons(el("alert-items"));try{const data=await api(historyQuery({...filter,cursor:append?cursor:""}));if(run!==generation||historyRun!==historyGeneration)return;renderHistory(data,append);selectTab();}catch(error){if(run!==generation||historyRun!==historyGeneration)return;if([401,403].includes(error?.status))clear();el("alert-items").removeAttribute("aria-busy");el("alert-items").replaceChildren(emptyState(humanError(error,"el historial")));el("history-more").hidden=true;}finally{el("history-more").disabled=false;}}
   async function refresh(){
     const run=++generation;if(!user)return;notice("Consultando tus observaciones…");el("refresh").disabled=true;
     for(const id of ["radar-items","alert-items","result-items"])skeletons(el(id));
     try{
       const [me,preferences]=await Promise.all([api("/v1/me"),api("/v1/notification-preferences")]);if(run!==generation)return;account=me;prefs=preferences;updateProfile();
-      if(!hasAccess()){for(const id of ["radar-items","alert-items","result-items"]){el(id).removeAttribute("aria-busy");el(id).replaceChildren(accessState(false));}el("plan-offer").hidden=privateBeta;notice("Tu cuenta está conectada.");return;}
+      if(!hasAccess()){for(const id of ["radar-items","alert-items","result-items"]){el(id).removeAttribute("aria-busy");el(id).replaceChildren(privateBeta?emptyState("No se pudo confirmar tu invitación. Volvé a ingresar con tu cuenta autorizada."):accessState(false));}el("plan-offer").hidden=privateBeta;notice(privateBeta?"No se pudo confirmar el acceso privado.":"Tu cuenta está conectada.",privateBeta);return;}
       el("plan-offer").hidden=true;
       const responses=await Promise.allSettled([api("/v1/radar"),api(historyQuery(filter)),api("/v1/results?limit=30"),api("/v1/system-status")]);if(run!==generation)return;
       if(responses.some(r=>r.status==="rejected"&&[401,403].includes(r.reason?.status)))throw responses.find(r=>r.status==="rejected"&&[401,403].includes(r.reason?.status)).reason;
       const renderers=[renderRadar,renderHistory,renderResults,renderSystem];
       responses.forEach((result,i)=>{if(result.status==="fulfilled")renderers[i](result.value);else if(i===3)renderSystem();else{const host=el(["radar-items","alert-items","result-items"][i]);host.removeAttribute("aria-busy");host.replaceChildren(emptyState(humanError(result.reason,["el radar","el historial","los resultados"][i])));}});
-      notice(responses.slice(0,3).every(r=>r.status==="fulfilled")?"Consulta actualizada. Las observaciones están fechadas; no garantizan vigencia actual.":"Algunas secciones no pudieron actualizarse. Volvé a intentar.");selectTab();
+      notice(responses.slice(0,3).every(r=>r.status==="fulfilled")?"Consulta actualizada. Revisá la fecha de cada registro.":"Algunas secciones no pudieron actualizarse. Volvé a intentar.",!responses.slice(0,3).every(r=>r.status==="fulfilled"));selectTab();
     }catch(error){if(run!==generation)return;clear();notice(humanError(error,"tu acceso"),true);for(const id of ["radar-items","alert-items","result-items"])el(id).replaceChildren(emptyState("No pudimos verificar tu acceso. Intentá de nuevo."));}
     finally{el("refresh").disabled=false;}
   }
-  async function start(value){clear();user=value;el("signout").hidden=!user || demo;el("signin").hidden=Boolean(user);updateProfile();if(user)return refresh();notice("Iniciá sesión para consultar tus observaciones.");for(const id of ["radar-items","alert-items","result-items"])el(id).replaceChildren(emptyState("Tu sesión es necesaria para acceder. Ingresá desde la página principal."));}
+  async function start(value){user=value;clear();el("signout").hidden=!user || demo;el("signin").hidden=Boolean(user);updateProfile();if(user)return refresh();notice("Iniciá sesión para consultar tus observaciones.");for(const id of ["radar-items","alert-items","result-items"])el(id).replaceChildren(emptyState("Tu sesión es necesaria para acceder. Ingresá desde la página principal."));}
   async function action(button,fn){button.disabled=true;try{const message=await fn();notice(typeof message==="string"?message:"Preferencias actualizadas.");}catch(error){notice(error?.userMessage || humanError(error,"tus preferencias"),true);}finally{updateProfile();}}
   el("plan-price").textContent=SUBSCRIPTION_PRICE_LABEL;
   el("refresh").addEventListener("click",refresh);
@@ -98,6 +103,7 @@ export function createAppController({api,window:win=globalThis.window,document:d
   el("test-push").addEventListener("click",event=>action(event.currentTarget,async()=>{const id=win.crypto?.randomUUID?.();if(!id)throw Error();await api("/v1/notifications/test",{method:"POST",headers:{"Idempotency-Key":id},body:JSON.stringify({})});return "Notificación de prueba encolada para tu cuenta. La recepción depende del dispositivo.";}));
   el("telegram-toggle").addEventListener("click",event=>action(event.currentTarget,async()=>{const enabled=!prefs?.telegram;if(enabled){const data=await api("/generar-acceso-vip",{method:"POST"});const url=new URL(data.link);if(url.protocol!=="https:"||url.hostname!=="t.me")throw Error();el("telegram-link").href=url.href;el("telegram-link").hidden=false;}else el("telegram-link").hidden=true;await api("/v1/notification-preferences",{method:"PUT",body:JSON.stringify({telegram:enabled})});prefs={...prefs,telegram:enabled};}));
   el("signout").addEventListener("click",async()=>{clear();await onSignOut();await start(null);});
+  for(const link of doc.querySelectorAll(".bottom-nav a,.account-link,.brand"))link.addEventListener("click",()=>{win.scrollTo?.(0,0);});
   win.addEventListener("hashchange",selectTab);win.addEventListener("offline",()=>notice("Sin conexión. No podemos verificar si las observaciones siguen vigentes."));selectTab();
   return {start,refresh,clear,loadHistory,selectTab};
 }

@@ -1,5 +1,5 @@
 /* Static allowlist only: no API, Firebase, authorization, images of user data or runtime responses. */
-const CACHE = "a-scanner-shell-v81-private1";
+const CACHE = "a-scanner-shell-v81-private2";
 const ASSETS = [
   "offline.html",
   "app-shell.css",
@@ -17,7 +17,7 @@ const allowed = new Set(
   ASSETS.map((p) => new URL(p, self.registration.scope).href),
 );
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -47,10 +47,10 @@ self.addEventListener("fetch", (event) => {
   }
   if (allowed.has(request.url))
     event.respondWith(
-      caches.match(request).then((cached) => cached || fetch(request)),
+      fetch(request).then(response=>response.ok?response:caches.match(request).then(cached=>cached||response)).catch(()=>caches.match(request).then(cached=>cached||Response.error())),
     );
 });
-// Waiting updates activate only after the user's explicit update action.
+// Retain explicit update message support for older installed versions.
 self.addEventListener("message",event=>{if(event.data?.type==="SKIP_WAITING")self.skipWaiting();});
 // FCM data-only payloads. Fixed generic lock-screen copy; private metrics are fetched only after login.
 self.addEventListener("push", (event) => {

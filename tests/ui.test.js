@@ -53,7 +53,7 @@ for (const event of ["DETECTED", "UPDATE", "CLOSED"])
 test("advanced details retain technical metrics", () => {
   const el = card(fixture());
   assert.equal(
-    el.querySelector("details summary").textContent,
+    el.querySelector("details:last-of-type summary").textContent,
     "Ver análisis avanzado",
   );
   assert.match(el.querySelector("dl").textContent, /rvol3.5/);
@@ -243,10 +243,10 @@ test("navigation includes exactly app sections and optional Telegram", () => {
     [...dom.window.document.querySelectorAll(".bottom-nav a")].map((e) =>
       e.textContent.trim().replace(/^[^\p{L}]+/u, ""),
     ),
-    ["Radar", "Alertas", "Resultados", "Perfil"],
+    ["Radar", "Alertas", "Resultados", "Mi cuenta"],
   );
   assert.match(
     dom.window.document.querySelector("[data-panel=perfil]").textContent,
-    /Telegram · opcional/,
+    /Telegram/,
   );
 });

@@ -1,14 +1,14 @@
 {
   "id": "./radar.html",
-  "name": "A-Scanner Ultra v8.1",
+  "name": "A-Scanner Ultra",
   "short_name": "A-Scanner",
   "lang": "es-AR",
   "description": "Observaciones de precios y actividad de mercado, explicadas de forma simple.",
   "start_url": "./radar.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0e11",
-  "theme_color": "#0b0e11",
+  "background_color": "#111215",
+  "theme_color": "#111215",
   "icons": [
     {
       "src": "icons/icon-192.png",

@@ -69,13 +69,10 @@ export function card(item, { result = false } = {}) {
   root.className = `signal-card ${item.type === "FLOW" ? "flow" : "gap"}`;
   root.dataset.alertId=item.id || "";root.dataset.uxState=uxState(item);root.tabIndex=-1;
   const top = text("div", "", "card-top");
-  top.append(
-    text("span", item.type === "FLOW" ? "ACTIVIDAD" : "PRECIOS", "eyebrow"),
-    text("span", item.relevance || "Sin clasificar", "relevance"),
-  );
+  const asset=text("div","","asset");
+  asset.append(text("h3",item.ticker || "Activo","ticker"),text("p",item.title || (item.type==="FLOW"?"Actividad inusual":"Precio desalineado"),"signal-kind"));
+  top.append(asset,text("span",UX_LABELS[uxState(item)],`signal-state state-${uxState(item).toLowerCase()}`));
   root.append(top);
-  root.append(text("span",UX_LABELS[uxState(item)],`signal-state state-${uxState(item).toLowerCase()}`));
-  root.append(text("h3", `${item.title} · ${item.ticker}`));
   if(item.name)root.append(text("p",item.name,"meta"));
   const labels = {
     DETECTED: "Detección registrada",
@@ -114,7 +111,9 @@ export function card(item, { result = false } = {}) {
   const explain=item.explanations || {};
   const why=text("div","","explanations");
   for(const [title,body] of [["¿Qué observó A-Scanner?",explain.observed || item.plain_summary],["¿Por qué llama la atención?",explain.attention || item.explanation],["¿Qué NO significa?",explain.does_not_mean || "Esta observación no implica que el precio necesariamente vaya a subir o bajar. No es una recomendación de compra o venta."]]) {why.append(text("h4",title),text("p",body || "No se registró contexto suficiente."));}
-  root.append(why);
+  const explanationDetails=document.createElement("details");
+  explanationDetails.append(text("summary","Entender esta observación"),why);
+  root.append(explanationDetails);
   if (result) {
     if (!item.outcome) root.append(emptyState());
     else {
@@ -171,13 +170,7 @@ export function card(item, { result = false } = {}) {
   else details.append(dl);
   details.append(text("p", item.explanation || "", "meta"));
   root.append(details);
-  root.append(
-    text(
-      "p",
-      item.disclaimer || "No constituye una recomendación de inversión.",
-      "disclaimer",
-    ),
-  );
+  details.append(text("p",item.disclaimer || "No constituye una recomendación de inversión.","disclaimer"));
   return root;
 }
 export function renderList(host, items, options = {}) {

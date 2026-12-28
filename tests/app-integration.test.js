@@ -69,12 +69,12 @@ test("app loads server authorized radar/history/results without Telegram transpo
   );
   assert.ok(f.calls.every((c) => c.opts.cache === "no-store"));
 });
-test("non premium never fetches protected market datasets", async () => {
+test("uninvited beta account never fetches protected market datasets", async () => {
   const f = await boot({ premium: false });
   assert.equal(f.calls.length, 2);
   assert.match(
     f.dom.window.document.querySelector("#radar-items").textContent,
-    /Premium/,
+    /invitación/,
   );
 });
 test("network error removes protected stale data", async () => {
