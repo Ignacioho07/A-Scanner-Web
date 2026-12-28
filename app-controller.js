@@ -16,9 +16,9 @@ export function historyQuery({type="",state="",date="",ticker="",cursor=""}={}) 
 export function createAppController({api,window:win=globalThis.window,document:doc=globalThis.document,onSignOut=async()=>{},pushAvailable=()=>false,onEnablePush=async()=>{},onDisablePush=async()=>{},demo=false,privateBeta=false}={}) {
   if(typeof api!=="function")throw Error("API requerida");
   let user=null,account=null,prefs=null,generation=0,historyGeneration=0,market=null,history=[],cursor=null,filter={};
-  const hasAccess=()=>account?.isPremium===true || account?.beta_access===true;
+  const hasAccess=()=>privateBeta?account?.beta_access===true:account?.isPremium===true;
   const el=id=>doc.getElementById(id),status=el("app-status");
-  if(privateBeta){el("commercial-settings").hidden=true;el("beta-notification-info").hidden=false;}
+  el("commercial-settings").hidden=privateBeta;el("beta-notification-info").hidden=!privateBeta;
   const notice=(message,error=false)=>{status.className=error?"notice error":"notice";status.textContent=message;};
   function clear(){generation++;historyGeneration++;account=null;prefs=null;market=null;history=[];cursor=null;for(const id of ["radar-items","alert-items","result-items","result-summary","radar-summary"]){el(id)?.replaceChildren();el(id)?.removeAttribute("aria-busy");}el("history-more").hidden=true;el("plan-offer").hidden=true;el("last-observation").textContent="Sin observación disponible";el("market-state").textContent="Estado de rueda sin verificar";el("monitored-assets").textContent="Activos monitoreados: sin verificar";el("telegram-link").hidden=true;el("telegram-link").removeAttribute("href");renderSystem();updateProfile();}
   function updateProfile(){

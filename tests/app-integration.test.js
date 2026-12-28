@@ -43,7 +43,7 @@ async function boot({ premium = true, fail = false } = {}) {
       const path = new URL(url).pathname;
       const data =
         path === "/v1/me"
-          ? { isPremium: premium, mode: "SHADOW", push_available: false }
+          ? { isPremium: false, beta_access: premium, mode: "LIVE", push_available: false }
           : path === "/v1/notification-preferences"
             ? { push: false, telegram: false }
             : { items: [], observed_at: null };

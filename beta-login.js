@@ -31,10 +31,10 @@ if(redirectEnabled)getRedirectResult(auth).catch(error=>message(errorCopy(error?
 $("google").addEventListener("click",async()=>{
  busy(true);message("Elegí tu cuenta de Google.");
  const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});
- try{if(redirectEnabled&&(isApple||standalone)){await signInWithRedirect(auth,provider);return;} await signInWithPopup(auth,provider);}
+ try{if(redirectEnabled&&(isApple||standalone)){await signInWithRedirect(auth,provider);return;} const credential=await signInWithPopup(auth,provider);await check(credential.user);}
  catch(error){message(errorCopy(error?.code),true);busy(false);}
 });
-$("login").addEventListener("submit",async e=>{e.preventDefault();busy(true);message("Iniciando sesión…");try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}catch(error){message(errorCopy(error?.code),true);busy(false);}});
+$("login").addEventListener("submit",async e=>{e.preventDefault();busy(true);message("Iniciando sesión…");try{const credential=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await check(credential.user);}catch(error){message(errorCopy(error?.code),true);busy(false);}});
 $("show-password").addEventListener("click",()=>{const input=$("password"),show=input.type==="password";input.type=show?"text":"password";$("show-password").textContent=show?"Ocultar":"Ver";$("show-password").setAttribute("aria-label",show?"Ocultar contraseña":"Mostrar contraseña");});
 $("reset-password").addEventListener("click",async()=>{const email=$("email");if(!email.checkValidity()){email.reportValidity();return;}busy(true);try{await sendPasswordResetEmail(auth,email.value.trim());message("Si tu cuenta permite el acceso con contraseña, revisá tu correo para restablecerla.");}catch(error){message(errorCopy(error?.code),true);}finally{busy(false);}});
 $("retry").addEventListener("click",()=>check(auth.currentUser));
